@@ -7,6 +7,12 @@ class AstPrinter implements Expr.Visitor<String> {
         return expr.accept(this);
     }
 
+    // Assignment expressions print their variable name and assigned value.
+    @Override
+    public String visitAssignExpr(Expr.Assign expr) {
+        return parenthesize("= " + expr.name.lexeme, expr.value);
+    }
+
     // Binary expressions look like: (left operator right)
     @Override
     public String visitBinaryExpr(Expr.Binary expr) {
@@ -34,6 +40,12 @@ class AstPrinter implements Expr.Visitor<String> {
     @Override
     public String visitUnaryExpr(Expr.Unary expr) {
         return parenthesize(expr.operator.lexeme, expr.right);
+    }
+
+    // Variable expressions print the variable name directly.
+    @Override
+    public String visitVariableExpr(Expr.Variable expr) {
+        return expr.name.lexeme;
     }
 
     // Builds strings like: (+ 1 2), (- 3), or (group 5)
